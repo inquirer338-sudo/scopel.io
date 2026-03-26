@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scopel — Biology, Made Visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f2eb;
+    --bg2: #edeae0;
+    --ink: #1a1a14;
+    --ink2: #4a4a3a;
+    --ink3: #8a8a74;
+    --accent: #2d6a4f;
+    --accent2: #52b788;
+    --accent3: #d8f3dc;
+    --highlight: #b7e4c7;
+    --red: #c1440e;
+    --gold: #e9a824;
+    --border: rgba(26,26,20,0.12);
+    --radius: 3px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink2);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-search {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--ink3);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .nav-search:hover { border-color: var(--accent2); }
+
+  .nav-social {
+    display: flex; gap: 12px; align-items: center;
+  }
+
+  .nav-social a {
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--ink2);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .nav-social a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* HERO */
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    padding-left: 48px;
+    padding-right: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink2);
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .btn-primary:hover { background: #1e4d38; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  /* HERO VISUAL — live cell animation */
+  .hero-visual {
+    position: relative;
+    height: 420px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .cell-canvas {
+    width: 100%; height: 100%;
+    border-radius: 12px;
+    background: #0d1f17;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cell-label {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--ink);
+    color: white;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .stat-item {
+    padding: 20px 48px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--accent2);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 48px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+  }
+
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  .section-link {
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .section-link:hover { text-decoration: underline; }
+
+  /* FEATURED CARD */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(26,26,20,0.08);
+  }
+
+  .card-visual {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-visual canvas { width: 100%; height: 100%; display: block; }
+
+  .card-visual.tall { height: 260px; }
+
+  .card-body { padding: 20px 22px 22px; }
+
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .card-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px;
+    color: var(--ink3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .difficulty {
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 400;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .diff-beginner { background: var(--accent3); color: var(--accent); }
+  .diff-intermediate { background: #fef9c3; color: #854d0e; }
+  .diff-advanced { background: #fee2e2; color: #991b1b; }
+
+  /* SMALL CARD GRID */
+  .small-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .small-card-visual {
+    height: 140px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* CATEGORIES */
+  .categories-section {
+    background: var(--ink);
+    color: white;
+  }
+
+  .categories-section section {
+    max-width: 1200px;
+  }
+
+  .categories-section .section-title { color: white; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .cat-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .cat-card:hover {
+    border-color: var(--accent2);
+    background: rgba(82,183,136,0.08);
+    transform: translateY(-2px);
+  }
+
+  .cat-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .cat-name {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: white;
+    margin-bottom: 6px;
+  }
+
+  .cat-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em;
+  }
+
+  /* SEARCH */
+  .search-section {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-section section { padding: 60px 48px; }
+
+  .search-title {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .search-box {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: white;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus-within { border-color: var(--accent); }
+
+  .search-box input {
+    flex: 1;
+    padding: 14px 20px;
+    font-size: 15px;
+    border: none;
+    outline: none;
+    font-family: 'Instrument Sans', sans-serif;
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .search-box button {
+    padding: 14px 24px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Instrument Sans', sans-serif;
+    transition: background 0.2s;
+  }
+
+  .search-box button:hover { background: #1e4d38; }
+
+  .search-tags {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .search-tag {
+    padding: 4px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--ink2);
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+  }
+
+  .search-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent3);
+  }
+
+  /* COMMENTS PREVIEW */
+  .comment-section-preview {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px;
+    margin-top: 48px;
+  }
+
+  .comment-header {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comment {
+    display: flex; gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comment:last-child { border-bottom: none; }
+
+  .avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+
+  .comment-content .name {
+    font-size: 13px; font-weight: 600; margin-bottom: 4px;
+  }
+
+  .comment-content .text {
+    font-size: 13px; color: var(--ink2); line-height: 1.6;
+  }
+
+  .comment-content .time {
+    font-size: 11px; color: var(--ink3); margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: white;
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: white;
+  }
+
+  .footer-logo span { color: var(--accent2); }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-links {
+    display: flex; gap: 24px; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent2); }
+
+  .footer-social {
+    display: flex; gap: 10px;
+  }
+
+  .footer-social a {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+
+  .footer-social a:hover {
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    font-family: 'DM Mono', monospace;
+    width: 100%;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-title { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-cta { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-visual { animation: fadeUp 0.8s 0.2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Bio<span>Viz</span></a>
+  <ul class="nav-links">
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="nav-search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search visualizations...
+    </div>
+    <div class="nav-social">
+      <a href="#" title="YouTube">▶</a>
+      <a href="#" title="Instagram">◈</a>
+      <a href="#" title="Twitter">✕</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto;">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Interactive Science Education</div>
+      <h1 class="hero-title">Biology,<br><em>made visual</em></h1>
+      <p class="hero-sub">Explore the invisible world of cells, genes, and living systems through interactive visualizations built for curious minds.</p>
+      <div class="hero-cta">
+        <a href="#explore" class="btn-primary">Explore visualizations →</a>
+        <a href="#about" class="btn-secondary">About Scopel
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cell-canvas" id="heroCanvas">
+        <canvas id="cellAnim" style="width:100%;height:100%;"></canvas>
+        <div class="cell-label">LIVE — CELL MEMBRANE SIMULATION</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">24</div>
+    <div class="stat-label">Visualizations</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Categories</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.2k</div>
+    <div class="stat-label">Monthly visitors</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Free forever</div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<section id="explore">
+  <div class="section-header">
+    <h2 class="section-title">Featured <em>this week</em></h2>
+    <a href="#" class="section-link">View all →</a>
+  </div>
+
+  <div class="featured-grid">
+    <a class="card" href="#">
+      <div class="card-visual tall">
+        <canvas id="mitosisCanvas" style="width:100%;height:100%;display:block;background:#0a1628;"></canvas>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Cell Biology</div>
+        <div class="card-title">Mitosis — The Dance of Cell Division</div>
+        <div class="card-desc">Watch a single cell divide into two identical daughters. Explore each phase interactively and understand how life replicates itself.</div>
+        <div class="card-meta">
+          <span class="difficulty diff-beginner">Beginner</span>
+          <span>8 min read</span>
+          <span>1.2k views</span>
+        </div>
+      </div>
+    </a>
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <a class="card" href="#">
+        <div class="card-visual" style="height:160px;">
+          <canvas id="dnaCanvas" style="width:100%;height:100%;display:block;background:#110a1f;"></canvas>
+        </div>
+        <div class="card-body" style="padding:16px 18px 18px;">
+          <div class="card-tag">Genetics</div>
+          <div class="card-title" style="font-size:17px;">DNA Replication</div>
+          <div class="card-meta">
+            <span class="difficulty diff-intermediate">Intermediate</span>
+            <span>12 min</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="#">
+        <div class="card-visual" style="height:160px;">
+          <canvas id="crisprCanvas" style="width:100%;height:100%;display:block;background:#1a0f00;"></canvas>
+        </div>
+        <div class="card-body" style="padding:16px 18px 18px;">
+          <div class="card-tag">Bioengineering</div>
+          <div class="card-title" style="font-size:17px;">CRISPR Gene Editing</div>
+          <div class="card-meta">
+            <span class="difficulty diff-advanced">Advanced</span>
+            <span>18 min</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="small-grid">
+    <a class="card" href="#">
+      <div class="small-card-visual">
+        <canvas id="neuronCanvas" style="width:100%;height:100%;display:block;background:#0f0a1a;"></canvas>
+      </div>
+      <div class="card-body" style="padding:16px 18px 18px;">
+        <div class="card-tag">Neuroscience</div>
+        <div class="card-title" style="font-size:16px;">Neuron Signal Transmission</div>
+        <div class="card-meta">
+          <span class="difficulty diff-intermediate">Intermediate</span>
+          <span>10 min</span>
+        </div>
+      </div>
+    </a>
+    <a class="card" href="#">
+      <div class="small-card-visual">
+        <canvas id="immuneCanvas" style="width:100%;height:100%;display:block;background:#0f1a0a;"></canvas>
+      </div>
+      <div class="card-body" style="padding:16px 18px 18px;">
+        <div class="card-tag">Immunology</div>
+        <div class="card-title" style="font-size:16px;">Immune Response Cascade</div>
+        <div class="card-meta">
+          <span class="difficulty diff-beginner">Beginner</span>
+          <span>7 min</span>
+        </div>
+      </div>
+    </a>
+    <a class="card" href="#">
+      <div class="small-card-visual">
+        <canvas id="proteinCanvas" style="width:100%;height:100%;display:block;background:#1a0a0a;"></canvas>
+      </div>
+      <div class="card-body" style="padding:16px 18px 18px;">
+        <div class="card-tag">Biochemistry</div>
+        <div class="card-title" style="font-size:16px;">Protein Folding Basics</div>
+        <div class="card-meta">
+          <span class="difficulty diff-advanced">Advanced</span>
+          <span>15 min</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- COMMENTS PREVIEW -->
+  <div class="comment-section-preview">
+    <div class="comment-header">Community Discussion</div>
+    <div class="comment">
+      <div class="avatar" style="background:#d8f3dc;color:#2d6a4f;">AK</div>
+      <div class="comment-content">
+        <div class="name">Alex K.</div>
+        <div class="text">The mitosis visualization finally helped me understand prophase vs metaphase. My textbook diagrams never clicked the same way.</div>
+        <div class="time">2 hours ago</div>
+      </div>
+    </div>
+    <div class="comment">
+      <div class="avatar" style="background:#fef9c3;color:#854d0e;">SR</div>
+      <div class="comment-content">
+        <div class="name">Sofia R.</div>
+        <div class="text">Could you add a visualization for meiosis next? Would love to see the comparison with mitosis side by side.</div>
+        <div class="time">5 hours ago</div>
+      </div>
+    </div>
+    <div class="comment">
+      <div class="avatar" style="background:#fee2e2;color:#991b1b;">JM</div>
+      <div class="comment-content">
+        <div class="name">James M.</div>
+        <div class="text">Using this to prep for AP Bio. The CRISPR one is genuinely the best explanation I've found — clear, interactive, and accurate.</div>
+        <div class="time">1 day ago</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);display:flex;gap:12px;">
+      <input type="text" placeholder="Leave a comment..." style="flex:1;padding:10px 16px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:'Instrument Sans',sans-serif;outline:none;">
+      <button class="btn-primary" style="padding:10px 20px;font-size:13px;border:none;cursor:pointer;">Post</button>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories-section">
+  <section id="categories">
+    <div class="section-header" style="border-bottom-color:rgba(255,255,255,0.1);">
+      <h2 class="section-title">Browse by <em>category</em></h2>
+      <a href="#" class="section-link">View all →</a>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card" href="#">
+        <div class="cat-icon" style="background:rgba(82,183,136,0.15);">🦠</div>
+        <div class="cat-name">Cell Biology</div>
+        <div class="cat-count">8 visualizations</div>
+      </a>
+      <a class="cat-card" href="#">
+        <div class="cat-icon" style="background:rgba(168,85,247,0.15);">🧬</div>
+        <div class="cat-name">Genetics</div>
+        <div class="cat-count">6 visualizations</div>
+      </a>
+      <a class="cat-card" href="#">
+        <div class="cat-icon" style="background:rgba(234,179,36,0.15);">⚙️</div>
+        <div class="cat-name">Bioengineering</div>
+        <div class="cat-count">4 visualizations</div>
+      </a>
+      <a class="cat-card" href="#">
+        <div class="cat-icon" style="background:rgba(239,68,68,0.15);">🧠</div>
+        <div class="cat-name">Neuroscience</div>
+        <div class="cat-count">3 visualizations</div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <section id="search">
+    <div class="search-title">Find a visualization</div>
+    <div class="search-box">
+      <input type="text" placeholder="Try 'DNA replication', 'cell division', 'CRISPR'..." />
+      <button>Search</button>
+    </div>
+    <div class="search-tags">
+      <span class="search-tag">Mitosis</span>
+      <span class="search-tag">DNA</span>
+      <span class="search-tag">CRISPR</span>
+      <span class="search-tag">Protein folding</span>
+      <span class="search-tag">Neurons</span>
+      <span class="search-tag">Immune system</span>
+      <span class="search-tag">Photosynthesis</span>
+      <span class="search-tag">ATP synthesis</span>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="max-width:800px;">
+  <div class="section-header">
+    <h2 class="section-title">About <em>Scopel</em></h2>
+  </div>
+  <p style="font-size:16px;line-height:1.8;color:var(--ink2);margin-bottom:20px;">
+    Scopel was built by a high school student fascinated by the intersection of biology, technology, and design. I noticed that most biology resources rely on static diagrams that don't capture how dynamic and beautiful living systems actually are.
+  </p>
+  <p style="font-size:16px;line-height:1.8;color:var(--ink2);margin-bottom:32px;">
+    Every visualization here is hand-coded and scientifically researched. My goal is to make complex biology genuinely accessible to anyone curious enough to explore it — from middle schoolers to AP Bio students to lifelong learners.
+  </p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <a href="#" class="btn-primary">View all visualizations →</a>
+    <a href="#" class="btn-secondary">Contact me</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Bio<span>Viz</span></div>
+    <div class="footer-tagline">Biology, made visual — est. 2025</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">Explore</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="#" title="YouTube">▶</a>
+    <a href="#" title="Instagram">◈</a>
+    <a href="#" title="Twitter">✕</a>
+  </div>
+  <div class="footer-copy">© 2025 BioViz. Built with curiosity.</div>
+</footer>
+
+<script>
+// Utility
+function rand(min, max) { return Math.random() * (max - min) + min; }
+
+// ── HERO: floating phospholipid bilayer particles ──
+(function() {
+  const canvas = document.getElementById('cellAnim');
+  const container = document.getElementById('heroCanvas');
+  function resize() {
+    canvas.width = container.clientWidth;
+    canvas.height = container.clientHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  const ctx = canvas.getContext('2d');
+
+  const particles = Array.from({length: 80}, () => ({
+    x: rand(0, canvas.width),
+    y: rand(0, canvas.height),
+    r: rand(2, 5),
+    vx: rand(-0.4, 0.4),
+    vy: rand(-0.4, 0.4),
+    hue: rand(140, 180),
+    alpha: rand(0.3, 0.9)
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0d1f17';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // draw connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i+1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 80) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(82,183,136,${0.15 * (1 - dist/80)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `hsla(${p.hue}, 60%, 60%, ${p.alpha})`;
+      ctx.fill();
+
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── MITOSIS: animated dividing cell ──
+(function() {
+  const canvas = document.getElementById('mitosisCanvas');
+  if (!canvas) return;
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0a1628';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const phase = (t % 360) / 360;
+
+    if (phase < 0.5) {
+      // Single cell with nucleus
+      const r = 70;
+      const squeeze = phase < 0.4 ? 1 : 1 - (phase - 0.4) * 3;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, r * (2 - squeeze) * 0.7, r * squeeze, 0, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(82,183,136,0.8)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(82,183,136,0.06)';
+      ctx.fill();
+
+      // nucleus
+      ctx.beginPath();
+      ctx.arc(cx, cy, 22, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(168,230,207,0.6)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(168,230,207,0.08)';
+      ctx.fill();
+
+      // chromosomes
+      const numChr = 4;
+      for (let i = 0; i < numChr; i++) {
+        const angle = (i / numChr) * Math.PI * 2 + t * 0.01;
+        const px = cx + Math.cos(angle) * 10;
+        const py = cy + Math.sin(angle) * 8;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI*2);
+        ctx.fillStyle = `hsl(${160 + i * 20}, 70%, 65%)`;
+        ctx.fill();
+      }
+    } else {
+      // Two daughter cells forming
+      const sep = (phase - 0.5) * 2 * 100;
+      [-1, 1].forEach((side, idx) => {
+        const ox = cx + side * sep * 0.5;
+        ctx.beginPath();
+        ctx.arc(ox, cy, 45, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(82,183,136,0.8)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(82,183,136,0.06)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ox, cy, 14, 0, Math.PI*2);
+        ctx.strokeStyle = 'rgba(168,230,207,0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+
+    // Phase label
+    const phases = ['Interphase', 'Prophase', 'Metaphase', 'Anaphase', 'Telophase', 'Cytokinesis'];
+    const phaseIdx = Math.floor(phase * phases.length);
+    ctx.fillStyle = 'rgba(82,183,136,0.7)';
+    ctx.font = '11px DM Mono, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(phases[Math.min(phaseIdx, phases.length-1)].toUpperCase(), 16, canvas.height - 16);
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── DNA: double helix ──
+(function() {
+  const canvas = document.getElementById('dnaCanvas');
+  if (!canvas) return;
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#110a1f';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2;
+    const amplitude = 40;
+    const freq = 0.04;
+
+    for (let y = 0; y < canvas.height; y += 4) {
+      const x1 = cx + Math.sin(y * freq + t * 0.03) * amplitude;
+      const x2 = cx - Math.sin(y * freq + t * 0.03) * amplitude;
+      const progress = y / canvas.height;
+
+      ctx.beginPath();
+      ctx.arc(x1, y, 3, 0, Math.PI*2);
+      ctx.fillStyle = `hsl(${270 + progress * 60}, 70%, 65%)`;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x2, y, 3, 0, Math.PI*2);
+      ctx.fillStyle = `hsl(${180 + progress * 40}, 70%, 65%)`;
+      ctx.fill();
+
+      // rungs
+      if (y % 20 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.strokeStyle = 'rgba(200,180,255,0.2)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── CRISPR: cutting animation ──
+(function() {
+  const canvas = document.getElementById('crisprCanvas');
+  if (!canvas) return;
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#1a0f00';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cy = canvas.height / 2;
+    const cutPos = canvas.width / 2;
+    const cutPhase = (Math.sin(t * 0.02) + 1) / 2;
+
+    // DNA strand 1
+    ctx.beginPath();
+    for (let x = 0; x < canvas.width; x++) {
+      if (Math.abs(x - cutPos) < 2 && cutPhase > 0.7) continue;
+      const y = cy - 10 + Math.sin(x * 0.05) * 6;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(234,179,36,0.8)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // DNA strand 2
+    ctx.beginPath();
+    for (let x = 0; x < canvas.width; x++) {
+      if (Math.abs(x - cutPos) < 2 && cutPhase > 0.7) continue;
+      const y = cy + 10 + Math.sin(x * 0.05 + Math.PI) * 6;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(234,179,36,0.5)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Cas9 protein
+    const cas9x = cutPos - 30 + cutPhase * 30;
+    ctx.beginPath();
+    ctx.arc(cas9x, cy, 18, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(239,100,50,${0.3 + cutPhase * 0.4})`;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(239,100,50,0.8)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = 'white';
+    ctx.font = '8px DM Mono, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('Cas9', cas9x, cy + 3);
+
+    // cut flash
+    if (cutPhase > 0.75) {
+      ctx.beginPath();
+      ctx.moveTo(cutPos, cy - 24);
+      ctx.lineTo(cutPos, cy + 24);
+      ctx.strokeStyle = `rgba(255,200,50,${(cutPhase - 0.75) * 4})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── NEURON: signal pulse ──
+(function() {
+  const canvas = document.getElementById('neuronCanvas');
+  if (!canvas) return;
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0f0a1a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cy = canvas.height / 2;
+    const pulseX = (t * 1.5) % (canvas.width + 60) - 30;
+
+    // axon
+    ctx.beginPath();
+    ctx.moveTo(0, cy);
+    ctx.lineTo(canvas.width, cy);
+    ctx.strokeStyle = 'rgba(150,100,255,0.3)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // myelin sheaths
+    for (let x = 40; x < canvas.width - 40; x += 50) {
+      ctx.beginPath();
+      ctx.ellipse(x, cy, 18, 9, 0, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(180,140,255,0.4)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // soma
+    ctx.beginPath();
+    ctx.arc(20, cy, 14, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(130,80,220,0.6)';
+    ctx.fill();
+
+    // pulse
+    const gradient = ctx.createRadialGradient(pulseX, cy, 0, pulseX, cy, 14);
+    gradient.addColorStop(0, 'rgba(200,160,255,0.9)');
+    gradient.addColorStop(1, 'rgba(200,160,255,0)');
+    ctx.beginPath();
+    ctx.arc(pulseX, cy, 14, 0, Math.PI*2);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── IMMUNE: cells chasing pathogen ──
+(function() {
+  const canvas = document.getElementById('immuneCanvas');
+  if (!canvas) return;
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  const ctx = canvas.getContext('2d');
+
+  let pathogen = { x: rand(40, canvas.width-40), y: rand(40, canvas.height-40), vx: rand(-1,1), vy: rand(-1,1) };
+  let cells = Array.from({length: 3}, () => ({
+    x: rand(0, canvas.width), y: rand(0, canvas.height),
+    speed: rand(0.5, 1.2)
+  }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0f1a0a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // move pathogen
+    pathogen.x += pathogen.vx;
+    pathogen.y += pathogen.vy;
+    if (pathogen.x < 10 || pathogen.x > canvas.width-10) pathogen.vx *= -1;
+    if (pathogen.y < 10 || pathogen.y > canvas.height-10) pathogen.vy *= -1;
+
+    // draw pathogen
+    ctx.beginPath();
+    ctx.arc(pathogen.x, pathogen.y, 8, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(220,60,60,0.8)';
+    ctx.fill();
+    for (let i = 0; i < 6; i++) {
+      const a = (i/6)*Math.PI*2;
+      ctx.beginPath();
+      ctx.moveTo(pathogen.x + Math.cos(a)*8, pathogen.y + Math.sin(a)*8);
+      ctx.lineTo(pathogen.x + Math.cos(a)*13, pathogen.y + Math.sin(a)*13);
+      ctx.strokeStyle = 'rgba(220,60,60,0.6)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // move and draw immune cells
+    cells.forEach(cell => {
+      const dx = pathogen.x - cell.x;
+      const dy = pathogen.y - cell.y;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      cell.x += (dx/dist) * cell.speed;
+      cell.y += (dy/dist) * cell.speed;
+
+      ctx.beginPath();
+      ctx.arc(cell.x, cell.y, 10, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(50,180,100,0.7)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(100,220,140,0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      if (dist < 20) {
+        cell.x = rand(0, canvas.width);
+        cell.y = rand(0, canvas.height);
+        pathogen.x = rand(40, canvas.width-40);
+        pathogen.y = rand(40, canvas.height-40);
+      }
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── PROTEIN: folding chain ──
+(function() {
+  const canvas = document.getElementById('proteinCanvas');
+  if (!canvas) return;
+  function resize() {
+    canvas.width = canvas.parentElement.clientWidth;
+    canvas.height = canvas.parentElement.clientHeight;
+  }
+  resize();
+  const ctx = canvas.getContext('2d');
+  let t = 0;
+  const nodes = Array.from({length: 16}, (_, i) => ({ i }));
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#1a0a0a';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width/2, cy = canvas.height/2;
+    const positions = nodes.map((n, i) => ({
+      x: cx + Math.cos(i * 0.8 + t * 0.01) * (20 + i * 3),
+      y: cy + Math.sin(i * 0.6 + t * 0.015) * (15 + i * 2.5)
+    }));
+
+    // bonds
+    for (let i = 0; i < positions.length - 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(positions[i].x, positions[i].y);
+      ctx.lineTo(positions[i+1].x, positions[i+1].y);
+      ctx.strokeStyle = `rgba(220,120,100,0.5)`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // residues
+    positions.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+      ctx.fillStyle = `hsl(${0 + i * 8}, 65%, 60%)`;
+      ctx.fill();
+    });
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
